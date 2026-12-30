@@ -4,6 +4,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Weight &amp; Balance — 1977 C-172N EC-JGP</title>
+  <script>
+    // Catch unhandled promise rejections as early as possible (before external libs load)
+    window.onunhandledrejection = function (event) {
+      if (event && typeof event.preventDefault === "function") event.preventDefault();
+      if (event && typeof event.stopImmediatePropagation === "function") event.stopImmediatePropagation();
+      return true;
+    };
+    window.addEventListener("unhandledrejection", function (event) {
+      if (event) {
+        if (typeof event.preventDefault === "function") event.preventDefault();
+        if (typeof event.stopImmediatePropagation === "function") event.stopImmediatePropagation();
+      }
+      return true;
+    }, true);
+  </script>
   <style>
     :root {
       --bg: #f1f5f9;
@@ -88,6 +103,11 @@
       transition: background 0.15s, border-color 0.15s;
     }
     .btn:hover { background: rgba(255,255,255,0.2); }
+    .btn.active {
+      background: #f59e0b;
+      border-color: #f59e0b;
+      color: #0f172a;
+    }
     .btn-primary {
       background: var(--accent);
       border-color: var(--accent);
@@ -586,20 +606,22 @@
     }
     .aircraft-img {
       width: 100%;
+      max-height: 220px;
       height: auto;
       display: block;
+      margin: 0 auto;
       border-radius: 9px;
       background: #e2e8f0;
-      object-fit: cover;
+      object-fit: contain;
     }
     .aircraft-fallback {
       display: none;
-      padding: 36px 12px;
+      padding: 32px 12px;
       background: #e2e8f0;
       border-radius: 9px;
       font-weight: 800;
-      font-size: 1rem;
-      color: var(--primary);
+      color: #0f2942;
+      font-size: 0.95rem;
     }
     .aircraft-caption {
       margin-top: 8px;
@@ -609,110 +631,211 @@
       letter-spacing: 0.06em;
     }
 
-    /* Print Footer */
+    /* Print Footer & PIC Sign-Off Card */
     .print-footer {
-      margin-top: 16px;
+      margin-top: 18px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 14px 18px;
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 16px;
-    }
-    .pic-block {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: flex-end;
-      flex: 1 1 360px;
-      justify-content: flex-end;
-    }
-    .pic-field {
+      padding: 18px 22px;
+      box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
-      gap: 3px;
-      min-width: 170px;
-      flex: 1 1 170px;
-      max-width: 240px;
+      gap: 14px;
+    }
+    .footer-disclaimer {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .footer-signoff-row {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 18px;
+      align-items: end;
     }
     .pic-field label {
-      font-size: 0.68rem;
+      display: block;
+      font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.04em;
       color: var(--primary);
+      margin-bottom: 5px;
     }
     .pic-input {
       width: 100%;
-      padding: 6px 8px;
-      border: none;
-      border-bottom: 1.5px solid var(--primary);
-      border-radius: 4px 4px 0 0;
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
       background: var(--surface-alt);
-      font-size: 0.84rem;
+      font-size: 0.88rem;
       font-weight: 600;
       color: var(--text);
-      font-family: inherit;
     }
     .pic-input:focus {
       outline: none;
-      border-bottom-color: var(--accent);
+      border-color: var(--accent);
       background: #fff;
-      box-shadow: 0 2px 0 rgba(2, 132, 199, 0.25);
-    }
-    .pic-input::placeholder {
-      color: #94a3b8;
-      font-weight: 400;
-    }
-    .sig-line {
-      min-width: 210px;
-      border-top: 1px solid var(--primary);
-      padding-top: 4px;
-      color: var(--primary);
-      font-weight: 700;
-      font-size: 0.76rem;
-      text-align: center;
+      box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.16);
     }
 
-    /* Responsive Breakpoints */
-    @media (max-width: 960px) {
-      .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .main-grid { grid-template-columns: 1fr; }
+    /* Print Styles & A4 Preview Simulation */
+    body.print-preview-mode {
+      background: #334155 !important;
+      padding: 16px 8px 32px !important;
+      font-size: 9.5px !important;
+      line-height: 1.25 !important;
     }
-    @media (max-width: 560px) {
-      .kpi-grid { grid-template-columns: 1fr; }
-      .bew-grid, .mini-stats, .mini-stats.two-col, .two-col-inputs { grid-template-columns: 1fr; }
-      .icao-row { grid-template-columns: 1fr 1fr; }
-      .btn-calc-icao { grid-column: 1 / -1; }
-      .pic-block { justify-content: flex-start; }
-      .pic-field { max-width: none; }
+    body.print-preview-mode .container {
+      width: 210mm !important;
+      min-height: 297mm !important;
+      max-width: 210mm !important;
+      padding: 6mm !important;
+      margin: 0 auto !important;
+      background: #ffffff !important;
+      border-radius: 4px !important;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45) !important;
     }
-
-    /* Print Styles */
     @media print {
-      @page { size: A4 portrait; margin: 10mm; }
-      body {
+      @page { size: A4 portrait; margin: 5mm; }
+      html, body {
+        width: 210mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
         background: #fff !important;
+        font-size: 8.5px !important;
+        line-height: 1.2 !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
-      .container { max-width: none; padding: 0; }
-      .no-print, input[type="range"], .preset-row, .bew-top input[type="checkbox"], .toggle-line, .btn-calc-icao { display: none !important; }
-      .card, .kpi-card, .print-footer { box-shadow: none !important; break-inside: avoid; }
+      .container {
+        max-width: none !important;
+        width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .no-print,
+      input[type="range"],
+      .preset-row,
+      .bew-top input[type="checkbox"],
+      .toggle-line,
+      .btn-calc-icao,
+      .chart-legend { display: none !important; }
+      header.app-header {
+        padding: 6px 10px !important;
+        margin-bottom: 5px !important;
+        border-radius: 6px !important;
+      }
+      .header-title h1 { font-size: 12px !important; }
+      .header-subtitle { font-size: 7.5px !important; margin-top: 1px !important; }
+      .kpi-grid {
+        display: grid !important;
+        grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+        gap: 4px !important;
+        margin-bottom: 5px !important;
+      }
+      .kpi-card {
+        padding: 5px 7px !important;
+        border-radius: 5px !important;
+        box-shadow: none !important;
+      }
+      .kpi-label { font-size: 6px !important; }
+      .kpi-value { font-size: 10px !important; margin-top: 1px !important; }
+      .kpi-sub { font-size: 6.5px !important; margin-top: 1px !important; }
+      .status-pill { padding: 1px 5px !important; font-size: 6.5px !important; margin-top: 2px !important; }
+      .alerts-stack { margin-bottom: 5px !important; gap: 3px !important; }
+      .alert-box { padding: 3px 7px !important; font-size: 7.5px !important; border-radius: 4px !important; }
+      .main-grid {
+        display: grid !important;
+        grid-template-columns: 0.96fr 1.04fr !important;
+        gap: 6px !important;
+        align-items: start !important;
+      }
+      .col-stack { gap: 5px !important; }
+      .card {
+        padding: 6px 8px !important;
+        border-radius: 5px !important;
+        box-shadow: none !important;
+        break-inside: avoid !important;
+      }
+      .card-header { margin-bottom: 4px !important; padding-bottom: 3px !important; }
+      .card-header h2 { font-size: 9px !important; }
+      .badge { font-size: 6.5px !important; padding: 1px 5px !important; }
+      .section-divider { margin: 6px 0 !important; }
+      .bew-box { padding: 4px 6px !important; margin-bottom: 5px !important; }
+      .bew-grid input { padding: 2px 4px !important; font-size: 7.5px !important; }
+      .control-group { margin-bottom: 4px !important; }
+      .control-row { margin-bottom: 1px !important; }
+      .control-label { font-size: 7.8px !important; }
+      .control-hint { font-size: 6.2px !important; }
+      .num-input {
+        width: 48px !important;
+        padding: 1px 4px !important;
+        font-size: 7.8px !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+      .unit-tag { font-size: 6.5px !important; min-width: 20px !important; }
+      .two-col-inputs { gap: 5px !important; margin-bottom: 4px !important; }
+      .mini-stats { gap: 3px !important; margin-top: 4px !important; }
+      .mini-box { padding: 3px 5px !important; border-radius: 4px !important; }
+      .mini-box .ml { font-size: 5.8px !important; }
+      .mini-box .mv { font-size: 8.5px !important; }
+      .mini-box .ms { font-size: 6px !important; }
+      .icao-panel { padding: 5px 6px !important; margin-bottom: 5px !important; }
+      .icao-input { padding: 2px 5px !important; font-size: 7.8px !important; }
+      .icao-status { font-size: 6.5px !important; margin-top: 3px !important; }
+      .chart-svg {
+        max-height: 190px !important;
+        width: 100% !important;
+        margin: 0 auto !important;
+      }
+      table.wb-table { font-size: 7.2px !important; }
+      table.wb-table th,
+      table.wb-table td { padding: 2px 3px !important; }
+      .aircraft-card { padding: 5px !important; }
+      .aircraft-img {
+        display: block !important;
+        max-height: 110px !important;
+        width: auto !important;
+        max-width: 100% !important;
+        margin: 0 auto !important;
+        object-fit: contain !important;
+      }
+      .aircraft-caption { font-size: 8px !important; margin-top: 2px !important; }
+      .print-footer {
+        margin-top: 6px !important;
+        padding: 7px 10px !important;
+        gap: 8px !important;
+        border-radius: 5px !important;
+        box-shadow: none !important;
+        break-inside: avoid !important;
+      }
+      .footer-disclaimer {
+        font-size: 6.2px !important;
+        line-height: 1.3 !important;
+        padding-bottom: 5px !important;
+      }
+      .footer-signoff-row {
+        gap: 12px !important;
+      }
+      .pic-field label {
+        font-size: 6px !important;
+        margin-bottom: 2px !important;
+      }
       .pic-input {
         background: transparent !important;
+        border: none !important;
         border-bottom: 1.5px solid #0f2942 !important;
-        padding-left: 2px !important;
+        border-radius: 0 !important;
+        padding: 2px 4px !important;
+        font-size: 7.5px !important;
       }
       .pic-input::placeholder { color: transparent !important; }
     }
   </style>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
 </head>
 <body>
   <div class="container" id="appRoot">
@@ -724,6 +847,7 @@
       </div>
       <div class="header-actions no-print">
         <button class="btn" id="btnReset" type="button">Reset Defaults</button>
+        <button class="btn" id="btnPreviewPrint" type="button" aria-pressed="false">Preview A4 Print</button>
         <button class="btn btn-primary" id="btnPdf" type="button">Download PDF</button>
         <button class="btn" id="btnPrint" type="button">Print</button>
       </div>
@@ -1127,7 +1251,7 @@
         <!-- AIRCRAFT IMAGE + YEAR -->
         <section class="card aircraft-card">
           <img
-            src="image_bc9008.jpg"
+            src="image_bc9008.webp"
             alt="Cessna 172N EC-JGP"
             class="aircraft-img"
             onerror="this.style.display='none';document.getElementById('imgFallback').style.display='block';"
@@ -1138,12 +1262,12 @@
       </div>
     </div>
 
-    <!-- PRINT FOOTER -->
+    <!-- PRINT FOOTER / PIC SIGN-OFF -->
     <footer class="print-footer">
-      <div style="max-width:600px;">
+      <div class="footer-disclaimer">
         <strong>Disclaimer:</strong> Real Aeroclub de Vizcaya and its members assume no responsibility for the use of the flight aids included on this page. These tools are solely planning aids and do not exempt pilots from performing all additional checks and consulting the official POH and current aircraft weighing sheet to ensure a safe flight.
       </div>
-      <div class="pic-block">
+      <div class="footer-signoff-row">
         <div class="pic-field">
           <label for="picName">Full Name (Nombre y Apellidos)</label>
           <input type="text" id="picName" class="pic-input" placeholder="e.g. Nombre Apellido" autocomplete="name" />
@@ -1682,11 +1806,20 @@
         $("destIcao").value = "LEBB";
         $("altIcao").value = "LEXJ";
         $("icaoStatus").className = "icao-status";
-        $("icaoStatus").textContent = "Enter two ICAO codes (e.g. LEBB → LEXJ) or click Calc NM";
+        $("icaoStatus").textContent = "Enter two ICAO codes (e.g. LEBB → LEXJ)";
         $("chkIncludeAltInLdg").checked = false;
         $("picName").value = "";
         $("picLicense").value = "";
         updateAll();
+      });
+
+      // Print A4 Preview Toggle
+      const btnPreviewPrint = $("btnPreviewPrint");
+      btnPreviewPrint.addEventListener("click", () => {
+        const isActive = document.body.classList.toggle("print-preview-mode");
+        btnPreviewPrint.classList.toggle("active", isActive);
+        btnPreviewPrint.setAttribute("aria-pressed", String(isActive));
+        btnPreviewPrint.textContent = isActive ? "Exit A4 Preview" : "Preview A4 Print";
       });
 
       // Print & PDF
@@ -1695,19 +1828,7 @@
       });
 
       $("btnPdf").addEventListener("click", () => {
-        const d = new Date().toISOString().slice(0, 10);
-        const filename = `Weight_and_Balance_EC-JGP_${d}.pdf`;
-        if (window.html2pdf) {
-          window.html2pdf().set({
-            margin: 6,
-            filename,
-            image: { type: "jpeg", quality: 0.96 },
-            html2canvas: { scale: 2, useCORS: true },
-            jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }
-          }).from($("appRoot")).save();
-        } else {
-          window.print();
-        }
+        window.print();
       });
 
       // Prep timestamp
