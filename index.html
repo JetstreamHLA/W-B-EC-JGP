@@ -16,6 +16,23 @@
       align-items: center;
       justify-content: center;
       padding: 24px 16px;
+      position: relative;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: url("image_86f0b7.png") center center / min(640px, 82vw) auto no-repeat;
+      opacity: 0.14;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .wrapper {
+      width: 100%;
+      max-width: 920px;
+      position: relative;
+      z-index: 1;
     }
     .wrapper {
       width: 100%;
@@ -113,20 +130,20 @@
     </div>
 
     <div class="fleet-grid">
+      <a class="aircraft-card" href="carga_centrado_ec_ekx.html">
+        <img class="thumb" src="image_87d13b.webp" alt="Cessna 172M EC-EKX" onerror="this.style.opacity='0.15'" />
+        <div class="card-body">
+          <div class="reg">EC-EKX</div>
+          <div class="model">1974 Cessna 172M · MTOW 2300 lbs</div>
+          <span class="open-btn">Abrir calculadora →</span>
+        </div>
+      </a>
+
       <a class="aircraft-card" href="carga_centrado_ec_jgp.html">
         <img class="thumb" src="image_bc9008.webp" alt="Cessna 172N EC-JGP" onerror="this.style.opacity='0.15'" />
         <div class="card-body">
           <div class="reg">EC-JGP</div>
           <div class="model">1977 Cessna 172N · MTOW 2300 lbs</div>
-          <span class="open-btn">Abrir calculadora →</span>
-        </div>
-      </a>
-
-      <a class="aircraft-card" href="carga_centrado_ec_ekx.html">
-        <img class="thumb" src="image_87d13b.webp" alt="Cessna 172 EC-EKX" onerror="this.style.opacity='0.15'" />
-        <div class="card-body">
-          <div class="reg">EC-EKX</div>
-          <div class="model">Cessna 172 · Real Aeroclub de Vizcaya</div>
           <span class="open-btn">Abrir calculadora →</span>
         </div>
       </a>
