@@ -88,42 +88,6 @@
       margin-top: 2px;
       text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
     }
-    .header-overlay-box {
-      width: 100%;
-      background: linear-gradient(
-        135deg,
-        rgba(255, 255, 255, 0.24) 0%,
-        rgba(255, 255, 255, 0.12) 100%
-      );
-      backdrop-filter: blur(22px) saturate(180%);
-      -webkit-backdrop-filter: blur(22px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      border-radius: 16px;
-      padding: 14px 18px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      box-shadow:
-        0 8px 32px rgba(15, 23, 42, 0.18),
-        inset 0 1px 0 rgba(255, 255, 255, 0.55),
-        inset 0 -1px 0 rgba(255, 255, 255, 0.12);
-    }
-    .header-title h1 {
-      margin: 0;
-      font-size: 1.28rem;
-      font-weight: 700;
-      letter-spacing: -0.015em;
-      color: #ffffff;
-      text-shadow: 0 1px 6px rgba(15, 23, 42, 0.55);
-    }
-    .header-subtitle {
-      font-size: 0.82rem;
-      color: rgba(255, 255, 255, 0.92);
-      margin-top: 2px;
-      text-shadow: 0 1px 4px rgba(15, 23, 42, 0.45);
-    }
     .header-actions {
       display: flex;
       flex-wrap: wrap;
@@ -957,17 +921,35 @@
       .btn-calc-icao,
       .chart-legend { display: none !important; }
       header.app-header {
-        padding: 78px 10px 8px !important;
+        background: #0f2942 !important;
+        border: none !important;
+        min-height: 0 !important;
+        padding: 8px 12px !important;
         margin-bottom: 5px !important;
         border-radius: 6px !important;
+        box-shadow: none !important;
       }
       .header-overlay-box {
-        padding: 6px 10px !important;
-        border-radius: 6px !important;
-        gap: 6px !important;
+        background: transparent !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        border-radius: 0 !important;
+        gap: 4px !important;
       }
-      .header-title h1 { font-size: 12px !important; }
-      .header-subtitle { font-size: 7.5px !important; margin-top: 1px !important; }
+      .header-title h1 {
+        font-size: 13px !important;
+        color: #ffffff !important;
+        text-shadow: none !important;
+      }
+      .header-subtitle {
+        font-size: 7.5px !important;
+        color: #e2e8f0 !important;
+        margin-top: 1px !important;
+        text-shadow: none !important;
+      }
       .kpi-grid {
         display: grid !important;
         grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
