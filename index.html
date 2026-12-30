@@ -37,9 +37,11 @@
     /* Header / Hero Banner with Glass Overlay under wheels */
     header.app-header {
       position: relative;
-      background: url("image_bc9008.webp") center 18%/contain no-repeat #d8dfe8;
+      background:
+        url("image_bc9008.webp") center 18%/contain no-repeat,
+        linear-gradient(180deg, #b8bbc2 0%, #d4d7dc 48%, #edeff2 100%);
       border: 1px solid var(--border);
-      color: #fff;
+      color: var(--primary);
       border-radius: var(--radius);
       min-height: 360px;
       padding: 250px 16px 14px;
@@ -48,6 +50,43 @@
       box-shadow: var(--shadow);
       margin-bottom: 16px;
       overflow: hidden;
+    }
+    .header-overlay-box {
+      width: 100%;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.58) 0%,
+        rgba(255, 255, 255, 0.36) 100%
+      );
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      border-radius: 16px;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      box-shadow:
+        0 8px 28px rgba(15, 23, 42, 0.10),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.25);
+    }
+    .header-title h1 {
+      margin: 0;
+      font-size: 1.28rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: #0f2942;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
+    }
+    .header-subtitle {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #334155;
+      margin-top: 2px;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
     }
     .header-overlay-box {
       width: 100%;
