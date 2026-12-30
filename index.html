@@ -5,17 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Weight &amp; Balance — 1977 C-172N EC-JGP</title>
   <script>
-    // Catch unhandled promise rejections as early as possible (before external libs load)
-    window.onunhandledrejection = function (event) {
-      if (event && typeof event.preventDefault === "function") event.preventDefault();
-      if (event && typeof event.stopImmediatePropagation === "function") event.stopImmediatePropagation();
-      return true;
-    };
-    window.addEventListener("unhandledrejection", function (event) {
-      if (event) {
-        if (typeof event.preventDefault === "function") event.preventDefault();
-        if (typeof event.stopImmediatePropagation === "function") event.stopImmediatePropagation();
-      }
+    window.addEventListener("unhandledrejection", function (e) {
+      if (e && e.preventDefault) e.preventDefault();
+      if (e && e.stopImmediatePropagation) e.stopImmediatePropagation();
       return true;
     }, true);
   </script>
@@ -42,47 +34,55 @@
       --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
       --radius: 12px;
     }
-
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.45;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    .container {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 18px 16px 36px;
-    }
-
-    /* Header */
+    /* Header / Hero Banner with Glass Overlay under wheels */
     header.app-header {
-      background: var(--primary);
+      position: relative;
+      background: url("image_bc9008.webp") center 32%/cover no-repeat transparent;
+      border: 1px solid var(--border);
       color: #fff;
       border-radius: var(--radius);
-      padding: 18px 22px;
+      padding: 155px 16px 14px;
+      display: flex;
+      align-items: flex-end;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+    .header-overlay-box {
+      width: 100%;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.24) 0%,
+        rgba(255, 255, 255, 0.12) 100%
+      );
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 16px;
+      padding: 14px 18px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 14px;
-      box-shadow: var(--shadow);
-      margin-bottom: 16px;
+      gap: 12px;
+      box-shadow:
+        0 8px 32px rgba(15, 23, 42, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.55),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.12);
     }
     .header-title h1 {
       margin: 0;
-      font-size: 1.35rem;
+      font-size: 1.28rem;
       font-weight: 700;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.015em;
+      color: #ffffff;
+      text-shadow: 0 1px 6px rgba(15, 23, 42, 0.55);
     }
     .header-subtitle {
-      font-size: 0.84rem;
-      color: #cbd5e1;
-      margin-top: 3px;
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.92);
+      margin-top: 2px;
+      text-shadow: 0 1px 4px rgba(15, 23, 42, 0.45);
     }
     .header-actions {
       display: flex;
@@ -92,28 +92,81 @@
     }
     .btn {
       appearance: none;
-      border: 1px solid rgba(255,255,255,0.22);
-      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255, 255, 255, 0.48);
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(12px) saturate(160%);
+      -webkit-backdrop-filter: blur(12px) saturate(160%);
       color: #fff;
-      padding: 7px 13px;
-      border-radius: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
       font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
-      transition: background 0.15s, border-color 0.15s;
+      box-shadow:
+        0 2px 8px rgba(15, 23, 42, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
+      transition: background 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease;
     }
-    .btn:hover { background: rgba(255,255,255,0.2); }
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.30);
+      transform: translateY(-1px);
+    }
+    .btn:active {
+      transform: translateY(0);
+    }
     .btn.active {
-      background: #f59e0b;
-      border-color: #f59e0b;
+      background: rgba(245, 158, 11, 0.88);
+      border-color: rgba(255, 255, 255, 0.65);
       color: #0f172a;
     }
     .btn-primary {
-      background: var(--accent);
-      border-color: var(--accent);
+      background: rgba(2, 132, 199, 0.78);
+      border-color: rgba(255, 255, 255, 0.55);
       color: #fff;
     }
-    .btn-primary:hover { background: #0369a1; border-color: #0369a1; }
+    .btn-primary:hover {
+      background: rgba(3, 105, 161, 0.90);
+      border-color: rgba(255, 255, 255, 0.75);
+    }
+    .btn-glass-reset {
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.78), rgba(234, 179, 8, 0.56));
+      border-color: rgba(254, 240, 138, 0.72);
+      color: #0f172a;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+    .btn-glass-reset:hover {
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.92), rgba(202, 138, 4, 0.78));
+      border-color: rgba(254, 249, 195, 0.9);
+    }
+    .btn-glass-preview {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.55), rgba(129, 140, 248, 0.32));
+      border-color: rgba(199, 210, 254, 0.55);
+      color: #ffffff;
+    }
+    .btn-glass-preview:hover {
+      background: linear-gradient(135deg, rgba(79, 70, 229, 0.72), rgba(99, 102, 241, 0.52));
+    }
+    .btn-glass-preview.active {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.85), rgba(224, 231, 255, 0.78));
+      border-color: #ffffff;
+      color: #1e1b4b;
+    }
+    .btn-glass-orange {
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.76), rgba(251, 146, 60, 0.52));
+      border-color: rgba(254, 215, 170, 0.65);
+      color: #ffffff;
+    }
+    .btn-glass-orange:hover {
+      background: linear-gradient(135deg, rgba(234, 88, 12, 0.9), rgba(249, 115, 22, 0.72));
+    }
+    .btn-glass-blue {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.76), rgba(2, 132, 199, 0.56));
+      border-color: rgba(186, 230, 253, 0.65);
+      color: #ffffff;
+    }
+    .btn-glass-blue:hover {
+      background: linear-gradient(135deg, rgba(2, 132, 199, 0.9), rgba(3, 105, 161, 0.76));
+    }
 
     /* Top KPI Grid (5 balanced columns on desktop) */
     .kpi-grid {
@@ -593,42 +646,87 @@
       font-style: italic;
     }
     table.wb-table tr.row-ldg td {
-      background: #ecfdf5;
+      background: var(--ok-bg);
       font-weight: 800;
       color: var(--ok-text);
+      border-top: 2px solid var(--ok-border);
       border-bottom: 2px solid var(--ok-border);
     }
 
-    /* Aircraft Image Card */
-    .aircraft-card {
-      padding: 12px;
-      text-align: center;
+    /* Quick Reference Grid */
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
     }
-    .aircraft-img {
-      width: 100%;
-      max-height: 220px;
-      height: auto;
-      display: block;
-      margin: 0 auto;
+    .ref-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
       border-radius: 9px;
-      background: #e2e8f0;
-      object-fit: contain;
+      padding: 9px 11px;
     }
-    .aircraft-fallback {
-      display: none;
-      padding: 32px 12px;
-      background: #e2e8f0;
-      border-radius: 9px;
-      font-weight: 800;
-      color: #0f2942;
-      font-size: 0.95rem;
+    .ref-item .rl {
+      font-size: 0.66rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
     }
-    .aircraft-caption {
-      margin-top: 8px;
+    .ref-item .rv {
       font-size: 0.92rem;
       font-weight: 800;
       color: var(--primary);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+    .ref-item .rs {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    /* Aircraft Cover Banner */
+    .aircraft-card {
+      padding: 0;
+      text-align: center;
+      overflow: hidden;
+      margin-bottom: 16px;
+      position: relative;
+      background: var(--primary);
+    }
+    .aircraft-img {
+      width: 100%;
+      max-height: 210px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: 0;
+      background: #e2e8f0;
+      object-fit: cover;
+      object-position: center;
+    }
+    .aircraft-fallback {
+      display: none;
+      padding: 36px 12px;
+      background: #e2e8f0;
+      border-radius: 0;
+      font-weight: 800;
+      color: #0f2942;
+      font-size: 1rem;
+    }
+    .aircraft-caption {
+      position: absolute;
+      bottom: 10px;
+      right: 14px;
+      background: rgba(15, 41, 66, 0.84);
+      color: #ffffff;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-top: 0;
+      font-size: 0.84rem;
+      font-weight: 800;
       letter-spacing: 0.06em;
+      backdrop-filter: blur(4px);
     }
 
     /* Print Footer & PIC Sign-Off Card */
@@ -653,8 +751,11 @@
     .footer-signoff-row {
       display: grid;
       grid-template-columns: 1.3fr 1fr;
-      gap: 18px;
+      gap: 28px;
       align-items: end;
+    }
+    .pic-field {
+      min-width: 0;
     }
     .pic-field label {
       display: block;
@@ -666,6 +767,7 @@
       margin-bottom: 5px;
     }
     .pic-input {
+      box-sizing: border-box;
       width: 100%;
       padding: 8px 10px;
       border: 1px solid #cbd5e1;
@@ -725,9 +827,14 @@
       .btn-calc-icao,
       .chart-legend { display: none !important; }
       header.app-header {
-        padding: 6px 10px !important;
+        padding: 78px 10px 8px !important;
         margin-bottom: 5px !important;
         border-radius: 6px !important;
+      }
+      .header-overlay-box {
+        padding: 6px 10px !important;
+        border-radius: 6px !important;
+        gap: 6px !important;
       }
       .header-title h1 { font-size: 12px !important; }
       .header-subtitle { font-size: 7.5px !important; margin-top: 1px !important; }
@@ -786,25 +893,24 @@
       .mini-box .ms { font-size: 6px !important; }
       .icao-panel { padding: 5px 6px !important; margin-bottom: 5px !important; }
       .icao-input { padding: 2px 5px !important; font-size: 7.8px !important; }
-      .icao-status { font-size: 6.5px !important; margin-top: 3px !important; }
-      .chart-svg {
-        max-height: 190px !important;
-        width: 100% !important;
-        margin: 0 auto !important;
+      .aircraft-card {
+        display: none !important;
       }
-      table.wb-table { font-size: 7.2px !important; }
-      table.wb-table th,
-      table.wb-table td { padding: 2px 3px !important; }
-      .aircraft-card { padding: 5px !important; }
       .aircraft-img {
         display: block !important;
-        max-height: 110px !important;
-        width: auto !important;
+        max-height: 92px !important;
+        width: 100% !important;
         max-width: 100% !important;
         margin: 0 auto !important;
-        object-fit: contain !important;
+        object-fit: cover !important;
       }
-      .aircraft-caption { font-size: 8px !important; margin-top: 2px !important; }
+      .aircraft-caption {
+        font-size: 7px !important;
+        padding: 2px 6px !important;
+        bottom: 5px !important;
+        right: 6px !important;
+        margin-top: 0 !important;
+      }
       .print-footer {
         margin-top: 6px !important;
         padding: 7px 10px !important;
@@ -819,7 +925,7 @@
         padding-bottom: 5px !important;
       }
       .footer-signoff-row {
-        gap: 12px !important;
+        gap: 20px !important;
       }
       .pic-field label {
         font-size: 6px !important;
@@ -839,17 +945,19 @@
 </head>
 <body>
   <div class="container" id="appRoot">
-    <!-- HEADER -->
+    <!-- HEADER HERO BANNER -->
     <header class="app-header">
-      <div class="header-title">
-        <h1>Weight &amp; Balance — 1977 Cessna 172N (EC-JGP)</h1>
-        <div class="header-subtitle">Real Aeroclub de Vizcaya · Prepared: <span id="prepDate">—</span></div>
-      </div>
-      <div class="header-actions no-print">
-        <button class="btn" id="btnReset" type="button">Reset Defaults</button>
-        <button class="btn" id="btnPreviewPrint" type="button" aria-pressed="false">Preview A4 Print</button>
-        <button class="btn btn-primary" id="btnPdf" type="button">Download PDF</button>
-        <button class="btn" id="btnPrint" type="button">Print</button>
+      <div class="header-overlay-box">
+        <div class="header-title">
+          <h1>Weight &amp; Balance — 1977 Cessna 172N (EC-JGP)</h1>
+          <div class="header-subtitle">Real Aeroclub de Vizcaya · Prepared: <span id="prepDate">—</span></div>
+        </div>
+        <div class="header-actions no-print">
+          <button class="btn btn-glass-reset" id="btnReset" type="button">Reset Defaults</button>
+          <button class="btn btn-glass-preview" id="btnPreviewPrint" type="button" aria-pressed="false">Preview A4 Print</button>
+          <button class="btn btn-glass-orange" id="btnPdf" type="button">Download PDF</button>
+          <button class="btn btn-glass-blue" id="btnPrint" type="button">Print</button>
+        </div>
       </div>
     </header>
 
@@ -889,10 +997,10 @@
     <div class="main-grid">
       <!-- LEFT COLUMN: INPUTS & FLIGHT PLANNING -->
       <div class="col-stack">
-        <!-- CARD 1: AIRCRAFT LOADING -->
+        <!-- CARD: AIRCRAFT LOADING -->
         <section class="card">
           <div class="card-header">
-            <h2>1. Aircraft Loading (EC-JGP)</h2>
+            <h2>Aircraft Loading (EC-JGP)</h2>
             <span class="badge">XLSX Constants</span>
           </div>
 
@@ -991,80 +1099,10 @@
           </div>
         </section>
 
-        <!-- CARD 2: FLIGHT TIME & LANDING CALCULATION -->
+        <!-- CARD: ALTERNATE, RESERVE & RANGE -->
         <section class="card">
           <div class="card-header">
-            <h2>2. Flight Time &amp; Landing Calculation</h2>
-            <span class="badge">Fuel Burn</span>
-          </div>
-
-          <div class="two-col-inputs">
-            <div class="control-group" style="margin-bottom:0;">
-              <div class="control-row">
-                <span class="control-label">Hours</span>
-                <div class="num-wrap">
-                  <input class="num-input" type="number" id="fltHours" min="0" max="8" step="1" value="1" style="width:68px;" />
-                  <span class="unit-tag">h</span>
-                </div>
-              </div>
-              <input type="range" id="fltHoursRange" min="0" max="6" step="1" value="1" />
-            </div>
-            <div class="control-group" style="margin-bottom:0;">
-              <div class="control-row">
-                <span class="control-label">Minutes</span>
-                <div class="num-wrap">
-                  <input class="num-input" type="number" id="fltMins" min="0" max="59" step="5" value="0" style="width:68px;" />
-                  <span class="unit-tag">min</span>
-                </div>
-              </div>
-              <input type="range" id="fltMinsRange" min="0" max="55" step="5" value="0" />
-            </div>
-          </div>
-
-          <div class="control-group">
-            <div class="control-row">
-              <div>
-                <div class="control-label">Fuel Burn Rate (GPH)</div>
-                <div class="control-hint">4.0 to 15.0 Gal/h</div>
-              </div>
-              <div class="num-wrap">
-                <input class="num-input" type="number" id="gph" min="4" max="15" step="0.1" value="8.0" />
-                <span class="unit-tag">GPH</span>
-              </div>
-            </div>
-            <input type="range" id="gphRange" min="4" max="15" step="0.1" value="8.0" />
-            <div class="preset-row">
-              <span>Presets:</span>
-              <button type="button" class="preset-btn gph-preset" data-val="7.5">7.5 GPH</button>
-              <button type="button" class="preset-btn gph-preset active" data-val="8.0">8.0 GPH</button>
-              <button type="button" class="preset-btn gph-preset" data-val="8.5">8.5 GPH</button>
-              <button type="button" class="preset-btn gph-preset" data-val="9.0">9.0 GPH</button>
-            </div>
-          </div>
-
-          <div class="mini-stats">
-            <div class="mini-box">
-              <div class="ml">Decimal Time</div>
-              <div class="mv" id="stDecTime">1.00 h</div>
-              <div class="ms" id="stHmTime">1h 00min</div>
-            </div>
-            <div class="mini-box">
-              <div class="ml">Trip Fuel</div>
-              <div class="mv" id="stBurnGal">8.0 Gal</div>
-              <div class="ms" id="stBurnLbs">48.0 lbs</div>
-            </div>
-            <div class="mini-box ok" id="boxRemFuel">
-              <div class="ml">Remaining at LDG</div>
-              <div class="mv" id="stRemGal">30.0 Gal</div>
-              <div class="ms" id="stRemLbs">180.0 lbs</div>
-            </div>
-          </div>
-        </section>
-
-        <!-- CARD 3: ALTERNATE, RESERVE & RANGE -->
-        <section class="card">
-          <div class="card-header">
-            <h2>3. Alternate, Reserve &amp; Range</h2>
+            <h2>Alternate, Reserve &amp; Range</h2>
             <span class="badge">Cruise &amp; Planning</span>
           </div>
 
@@ -1205,7 +1243,7 @@
         </section>
       </div>
 
-      <!-- RIGHT COLUMN: VISUAL OUTPUTS & VERIFICATION -->
+      <!-- RIGHT COLUMN: VISUAL OUTPUTS & FLIGHT TIME -->
       <div class="col-stack">
         <!-- SVG MOMENT ENVELOPE CHART -->
         <section class="card">
@@ -1248,16 +1286,114 @@
           </div>
         </section>
 
-        <!-- AIRCRAFT IMAGE + YEAR -->
-        <section class="card aircraft-card">
-          <img
-            src="image_bc9008.webp"
-            alt="Cessna 172N EC-JGP"
-            class="aircraft-img"
-            onerror="this.style.display='none';document.getElementById('imgFallback').style.display='block';"
-          />
-          <div id="imgFallback" class="aircraft-fallback">Cessna 172N EC-JGP</div>
-          <div class="aircraft-caption">1977</div>
+        <!-- CARD: FLIGHT TIME & LANDING CALCULATION -->
+        <section class="card">
+          <div class="card-header">
+            <h2>Flight Time &amp; Landing Calculation</h2>
+            <span class="badge">Fuel Burn</span>
+          </div>
+
+          <div class="two-col-inputs">
+            <div class="control-group" style="margin-bottom:0;">
+              <div class="control-row">
+                <span class="control-label">Hours</span>
+                <div class="num-wrap">
+                  <input class="num-input" type="number" id="fltHours" min="0" max="8" step="1" value="1" style="width:68px;" />
+                  <span class="unit-tag">h</span>
+                </div>
+              </div>
+              <input type="range" id="fltHoursRange" min="0" max="6" step="1" value="1" />
+            </div>
+            <div class="control-group" style="margin-bottom:0;">
+              <div class="control-row">
+                <span class="control-label">Minutes</span>
+                <div class="num-wrap">
+                  <input class="num-input" type="number" id="fltMins" min="0" max="59" step="5" value="0" style="width:68px;" />
+                  <span class="unit-tag">min</span>
+                </div>
+              </div>
+              <input type="range" id="fltMinsRange" min="0" max="55" step="5" value="0" />
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-row">
+              <div>
+                <div class="control-label">Fuel Burn Rate (GPH)</div>
+                <div class="control-hint">4.0 to 15.0 Gal/h</div>
+              </div>
+              <div class="num-wrap">
+                <input class="num-input" type="number" id="gph" min="4" max="15" step="0.1" value="8.0" />
+                <span class="unit-tag">GPH</span>
+              </div>
+            </div>
+            <input type="range" id="gphRange" min="4" max="15" step="0.1" value="8.0" />
+            <div class="preset-row">
+              <span>Presets:</span>
+              <button type="button" class="preset-btn gph-preset" data-val="7.5">7.5 GPH</button>
+              <button type="button" class="preset-btn gph-preset active" data-val="8.0">8.0 GPH</button>
+              <button type="button" class="preset-btn gph-preset" data-val="8.5">8.5 GPH</button>
+              <button type="button" class="preset-btn gph-preset" data-val="9.0">9.0 GPH</button>
+            </div>
+          </div>
+
+          <div class="mini-stats">
+            <div class="mini-box">
+              <div class="ml">Decimal Time</div>
+              <div class="mv" id="stDecTime">1.00 h</div>
+              <div class="ms" id="stHmTime">1h 00min</div>
+            </div>
+            <div class="mini-box">
+              <div class="ml">Trip Fuel</div>
+              <div class="mv" id="stBurnGal">8.0 Gal</div>
+              <div class="ms" id="stBurnLbs">48.0 lbs</div>
+            </div>
+            <div class="mini-box ok" id="boxRemFuel">
+              <div class="ml">Remaining at LDG</div>
+              <div class="mv" id="stRemGal">30.0 Gal</div>
+              <div class="ms" id="stRemLbs">180.0 lbs</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CARD: AIRCRAFT QUICK REFERENCE & LIMITS -->
+        <section class="card">
+          <div class="card-header">
+            <h2>Aircraft Limits &amp; Quick Reference</h2>
+            <span class="badge">C-172N · EC-JGP</span>
+          </div>
+          <div class="ref-grid">
+            <div class="ref-item">
+              <div class="rl">Max Takeoff Weight</div>
+              <div class="rv">2300.0 lbs (1043 kg)</div>
+              <div class="rs">Normal Cat. (Utility: 2000 lbs)</div>
+            </div>
+            <div class="ref-item">
+              <div class="rl">C.G. Envelope Range</div>
+              <div class="rv">38.47 – 47.30 in</div>
+              <div class="rs">Aft of datum (Firewall)</div>
+            </div>
+            <div class="ref-item">
+              <div class="rl">Usable Fuel Capacity</div>
+              <div class="rv">40.0 Gal (151.4 L)</div>
+              <div class="rs">6.0 lbs/Gal · Arm 48 in</div>
+            </div>
+            <div class="ref-item">
+              <div class="rl">Fuel Conversion</div>
+              <div class="rv">1 US Gal = 3.785 L</div>
+              <div class="rs">1 L = 0.264 US Gal · 10 L ≈ 2.64 Gal</div>
+            </div>
+            <div class="ref-item">
+              <div class="rl">Weight Conversion</div>
+              <div class="rv">1 kg = 2.205 lbs</div>
+              <div class="rs">1 lb = 0.454 kg · 100 lbs ≈ 45.4 kg</div>
+            </div>
+            <div class="ref-item">
+              <div class="rl">Distance &amp; Altitude</div>
+              <div class="rv">1 NM = 1.852 km</div>
+              <div class="rs">1 ft = 0.305 m · 1000 ft ≈ 305 m</div>
+            </div>
+          </div>
         </section>
       </div>
     </div>
