@@ -37,11 +37,12 @@
     /* Header / Hero Banner with Glass Overlay under wheels */
     header.app-header {
       position: relative;
-      background: url("image_bc9008.webp") center 32%/cover no-repeat transparent;
+      background: url("image_bc9008.webp") center 18%/contain no-repeat #d8dfe8;
       border: 1px solid var(--border);
       color: #fff;
       border-radius: var(--radius);
-      padding: 155px 16px 14px;
+      min-height: 360px;
+      padding: 250px 16px 14px;
       display: flex;
       align-items: flex-end;
       box-shadow: var(--shadow);
@@ -243,7 +244,19 @@
       display: grid;
       grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.18fr);
       gap: 16px;
-      align-items: start;
+      align-items: stretch;
+    }
+    .col-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+      height: 100%;
+    }
+    .col-stack > .card:last-child {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
     }
     .col-stack {
       display: flex;
@@ -784,6 +797,84 @@
       box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.16);
     }
 
+    /* Mobile & Tablet Responsive Optimization */
+    @media (max-width: 960px) {
+      .kpi-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 8px;
+      }
+      header.app-header {
+        padding: 120px 10px 10px;
+        border-radius: 10px;
+      }
+      .header-overlay-box {
+        padding: 12px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+      .header-title h1 {
+        font-size: 1.08rem;
+      }
+      .header-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        width: 100%;
+      }
+      .header-actions .btn {
+        width: 100%;
+        text-align: center;
+        padding: 9px 10px;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .kpi-grid .kpi-card:last-child {
+        grid-column: span 2;
+      }
+      .kpi-value {
+        font-size: 1.15rem;
+      }
+      .card {
+        padding: 14px 12px;
+      }
+      .bew-grid,
+      .two-col-inputs,
+      .mini-stats,
+      .mini-stats.two-col,
+      .ref-grid,
+      .footer-signoff-row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .icao-row {
+        grid-template-columns: 1fr 1fr;
+      }
+      .btn-calc-icao {
+        grid-column: span 2;
+        padding: 9px;
+      }
+      .num-input,
+      .pic-input,
+      .icao-input,
+      .bew-grid input {
+        font-size: 16px;
+      }
+      .preset-btn {
+        padding: 6px 10px;
+      }
+    }
+
     /* Print Styles & A4 Preview Simulation */
     body.print-preview-mode {
       background: #334155 !important;
@@ -1241,6 +1332,46 @@
             Include Alternate Fuel in W&amp;B Landing Weight &amp; CG
           </label>
         </section>
+
+        <!-- CARD: AIRCRAFT QUICK REFERENCE & LIMITS -->
+        <section class="card">
+          <div class="card-header">
+            <h2>Aircraft Limits &amp; Quick Reference</h2>
+            <span class="badge">C-172N · EC-JGP</span>
+          </div>
+          <div class="ref-grid">
+            <div class="ref-item">
+              <div class="rl">Max Takeoff Weight</div>
+              <div class="rv">2300.0 lbs (1043 kg)</div>
+              <div class="rs">Normal Cat. (Utility: 2000 lbs)</div>
+            </div>
+            <div class="ref-item">
+              <div class="rl">C.G. Envelope Range</div>
+              <div class="rv">38.47 – 47.30 in</div>
+              <div class="rs">Aft of datum (Firewall)</div>
+            </div>
+            <div class="ref-item">
+              <div class="rl">Usable Fuel Capacity</div>
+              <div class="rv">40.0 Gal (151.4 L)</div>
+              <div class="rs">6.0 lbs/Gal · Arm 48 in</div>
+            </div>
+            <div class="ref-item">
+              <div class="rl">Fuel Conversion</div>
+              <div class="rv">1 US Gal = 3.785 L</div>
+              <div class="rs">1 L = 0.264 US Gal · 10 L ≈ 2.64 Gal</div>
+            </div>
+            <div class="ref-item">
+              <div class="rl">Weight Conversion</div>
+              <div class="rv">1 kg = 2.205 lbs</div>
+              <div class="rs">1 lb = 0.454 kg · 100 lbs ≈ 45.4 kg</div>
+            </div>
+            <div class="ref-item">
+              <div class="rl">Distance &amp; Altitude</div>
+              <div class="rv">1 NM = 1.852 km</div>
+              <div class="rs">1 ft = 0.305 m · 1000 ft ≈ 305 m</div>
+            </div>
+          </div>
+        </section>
       </div>
 
       <!-- RIGHT COLUMN: VISUAL OUTPUTS & FLIGHT TIME -->
@@ -1352,46 +1483,6 @@
               <div class="ml">Remaining at LDG</div>
               <div class="mv" id="stRemGal">30.0 Gal</div>
               <div class="ms" id="stRemLbs">180.0 lbs</div>
-            </div>
-          </div>
-        </section>
-
-        <!-- CARD: AIRCRAFT QUICK REFERENCE & LIMITS -->
-        <section class="card">
-          <div class="card-header">
-            <h2>Aircraft Limits &amp; Quick Reference</h2>
-            <span class="badge">C-172N · EC-JGP</span>
-          </div>
-          <div class="ref-grid">
-            <div class="ref-item">
-              <div class="rl">Max Takeoff Weight</div>
-              <div class="rv">2300.0 lbs (1043 kg)</div>
-              <div class="rs">Normal Cat. (Utility: 2000 lbs)</div>
-            </div>
-            <div class="ref-item">
-              <div class="rl">C.G. Envelope Range</div>
-              <div class="rv">38.47 – 47.30 in</div>
-              <div class="rs">Aft of datum (Firewall)</div>
-            </div>
-            <div class="ref-item">
-              <div class="rl">Usable Fuel Capacity</div>
-              <div class="rv">40.0 Gal (151.4 L)</div>
-              <div class="rs">6.0 lbs/Gal · Arm 48 in</div>
-            </div>
-            <div class="ref-item">
-              <div class="rl">Fuel Conversion</div>
-              <div class="rv">1 US Gal = 3.785 L</div>
-              <div class="rs">1 L = 0.264 US Gal · 10 L ≈ 2.64 Gal</div>
-            </div>
-            <div class="ref-item">
-              <div class="rl">Weight Conversion</div>
-              <div class="rv">1 kg = 2.205 lbs</div>
-              <div class="rs">1 lb = 0.454 kg · 100 lbs ≈ 45.4 kg</div>
-            </div>
-            <div class="ref-item">
-              <div class="rl">Distance &amp; Altitude</div>
-              <div class="rv">1 NM = 1.852 km</div>
-              <div class="rs">1 ft = 0.305 m · 1000 ft ≈ 305 m</div>
             </div>
           </div>
         </section>
