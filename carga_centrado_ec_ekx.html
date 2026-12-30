@@ -1198,12 +1198,23 @@
         LEZG: { name: "Zaragoza", lat: 41.6662, lon: -1.0416 },
         LEVD: { name: "Valladolid", lat: 41.7061, lon: -4.8519 },
         LEAS: { name: "Asturias", lat: 43.5636, lon: -6.0346 },
+        LECO: { name: "A Coruña", lat: 43.3021, lon: -8.3773 },
         LEST: { name: "Santiago", lat: 42.8963, lon: -8.4151 },
+        LEVX: { name: "Vigo", lat: 42.2318, lon: -8.6268 },
         LECU: { name: "Cuatro Vientos", lat: 40.3707, lon: -3.7851 },
         LEMD: { name: "Madrid Barajas", lat: 40.4719, lon: -3.5626 },
         LEBL: { name: "Barcelona", lat: 41.2971, lon: 2.0785 },
+        LEAL: { name: "Alicante", lat: 38.2822, lon: -0.5582 },
+        LEMG: { name: "Málaga", lat: 36.6749, lon: -4.4991 },
+        LEZL: { name: "Sevilla", lat: 37.4180, lon: -5.8931 },
+        LEVC: { name: "Valencia", lat: 39.4893, lon: -0.4816 },
+        LEPA: { name: "Palma de Mallorca", lat: 39.5517, lon: 2.7388 },
+        LEIB: { name: "Ibiza", lat: 38.8729, lon: 1.3731 },
         LFBZ: { name: "Biarritz", lat: 43.4683, lon: -1.5233 },
-        LFBT: { name: "Tarbes-Lourdes", lat: 43.1787, lon: 0.0064 }
+        LFBT: { name: "Tarbes-Lourdes", lat: 43.1787, lon: 0.0064 },
+        LFBP: { name: "Pau", lat: 43.3800, lon: -0.4186 },
+        LFBO: { name: "Toulouse", lat: 43.6291, lon: 1.3638 },
+        LFBD: { name: "Bordeaux", lat: 44.8283, lon: -0.7156 }
       };
 
       const NORMAL_POLY = [
@@ -1261,20 +1272,62 @@
         if (dl) dl.innerHTML = Object.entries(AIRPORTS).map(([c, i]) => `<option value="${c}">${i.name}</option>`).join("");
       }
 
-      function calcIcaoDistance(forceUpdate) {
+      // Consulta online gratuita (OpenStreetMap Nominatim) si el ICAO no está en la lista offline
+      async function lookupAirportOnline(icao) {
+        if (AIRPORTS[icao]) return AIRPORTS[icao];
+        try {
+          const url = `https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(icao + " airport")}`;
+          const res = await fetch(url, { headers: { "Accept": "application/json" } });
+          if (!res.ok) return null;
+          const data = await res.json();
+          if (Array.isArray(data) && data.length > 0 && data[0].lat && data[0].lon) {
+            const name = (data[0].display_name || icao).split(",")[0];
+            AIRPORTS[icao] = {
+              name,
+              lat: parseFloat(data[0].lat),
+              lon: parseFloat(data[0].lon)
+            };
+            return AIRPORTS[icao];
+          }
+        } catch (err) {
+          return null;
+        }
+        return null;
+      }
+
+      async function calcIcaoDistance(forceUpdate) {
         const f = ($("destIcao").value || "").trim().toUpperCase();
         const t = ($("altIcao").value || "").trim().toUpperCase();
         const st = $("icaoStatus");
-        if (AIRPORTS[f] && AIRPORTS[t]) {
-          const nm = Math.round(haversineNm(AIRPORTS[f].lat, AIRPORTS[f].lon, AIRPORTS[t].lat, AIRPORTS[t].lon));
+        if (f.length < 3 || t.length < 3) {
+          if (forceUpdate) {
+            st.className = "icao-status warn";
+            st.textContent = "Enter two valid ICAO codes (e.g. LEBB → LFBO).";
+          }
+          return;
+        }
+
+        const isOffline = Boolean(AIRPORTS[f] && AIRPORTS[t]);
+        if (!isOffline) {
+          st.className = "icao-status";
+          st.textContent = `Searching ${f} → ${t} online…`;
+        }
+
+        const [fromApt, toApt] = await Promise.all([
+          lookupAirportOnline(f),
+          lookupAirportOnline(t)
+        ]);
+
+        if (fromApt && toApt) {
+          const nm = Math.round(haversineNm(fromApt.lat, fromApt.lon, toApt.lat, toApt.lon));
           $("altNm").value = nm;
           $("altNmRange").value = Math.min(120, nm);
           st.className = "icao-status";
-          st.textContent = `${f} → ${t}: ${nm} NM (Great-circle, offline)`;
+          st.textContent = `${f} (${fromApt.name}) → ${t} (${toApt.name}): ${nm} NM${isOffline ? " (Offline)" : " (Online)"}`;
           updateAll();
         } else if (forceUpdate) {
           st.className = "icao-status warn";
-          st.textContent = "Airport not in offline list. Enter NM manually below.";
+          st.textContent = "Could not find one of the ICAO codes. Enter NM manually below.";
         }
       }
 
