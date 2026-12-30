@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Weight &amp; Balance — Cessna 172 EC-EKX</title>
+  <title>Weight &amp; Balance — 1974 Cessna 172M EC-EKX</title>
   <script>
     window.addEventListener("unhandledrejection", function (e) {
       if (e && e.preventDefault) e.preventDefault();
@@ -21,7 +21,6 @@
       --text-muted: #64748b;
       --primary: #0f2942;
       --primary-hover: #1e3a5f;
-      --accent: #b91c1c;
       --ok-bg: #ecfdf5;
       --ok-border: #a7f3d0;
       --ok-text: #065f46;
@@ -51,12 +50,12 @@
       margin: 0 auto;
     }
 
-    /* Header / Hero Banner with EC-EKX Photo & Apple Liquid Glass Overlay */
+    /* Header / Hero Banner with EC-EKX Photo & Seamless Studio Gradient */
     header.app-header {
       position: relative;
       background:
-        url("image_87d13b.webp") center 38%/cover no-repeat,
-        linear-gradient(180deg, #9fb4c8 0%, #c8d4de 55%, #dce3e8 100%);
+        url("image_87d13b.webp") center 32%/contain no-repeat,
+        linear-gradient(180deg, #bcbfc5 0%, #dcdfe4 55%, #eef0f2 100%);
       border: 1px solid var(--border);
       color: var(--primary);
       border-radius: var(--radius);
@@ -526,19 +525,6 @@
     }
     .legend-item { display: inline-flex; align-items: center; gap: 6px; }
     .swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
-    .tooltip {
-      position: absolute;
-      pointer-events: none;
-      background: rgba(15, 23, 42, 0.94);
-      color: #fff;
-      padding: 8px 10px;
-      border-radius: 8px;
-      font-size: 0.75rem;
-      line-height: 1.4;
-      display: none;
-      z-index: 20;
-      white-space: nowrap;
-    }
 
     /* Table */
     .table-wrap { overflow-x: auto; }
@@ -723,6 +709,7 @@
       .mini-box { padding: 3px 5px !important; }
       .print-footer { margin-top: 6px !important; padding: 7px 10px !important; gap: 8px !important; box-shadow: none !important; }
       .footer-disclaimer { font-size: 6.2px !important; padding-bottom: 5px !important; }
+      .footer-signoff-row { gap: 20px !important; }
       .pic-input { background: transparent !important; border: none !important; border-bottom: 1.5px solid #0f2942 !important; border-radius: 0 !important; padding: 2px 4px !important; font-size: 7.5px !important; }
       .pic-input::placeholder { color: transparent !important; }
     }
@@ -734,7 +721,7 @@
     <header class="app-header">
       <div class="header-overlay-box">
         <div class="header-title">
-          <h1>Weight &amp; Balance — Cessna 172 (EC-EKX)</h1>
+          <h1>Weight &amp; Balance — 1974 Cessna 172M (EC-EKX)</h1>
           <div class="header-subtitle">Real Aeroclub de Vizcaya · Prepared: <span id="prepDate">—</span></div>
         </div>
         <div class="header-actions no-print">
@@ -784,25 +771,25 @@
         <section class="card">
           <div class="card-header">
             <h2>Aircraft Loading (EC-EKX)</h2>
-            <span class="badge">Verify BEW w/ POH</span>
+            <span class="badge">1974 C-172M · XLSX</span>
           </div>
 
           <div class="bew-box">
             <div class="bew-top">
-              <label><input type="checkbox" id="chkUnlockBew" /> Unlock BEW (edit from weighing sheet)</label>
+              <label><input type="checkbox" id="chkUnlockBew" /> Unlock BEW</label>
             </div>
             <div class="bew-grid">
               <div>
                 <label for="bewWeight">BEW (lbs)</label>
-                <input type="number" id="bewWeight" step="0.1" value="1526.2" disabled />
+                <input type="number" id="bewWeight" step="0.1" value="1552" disabled />
               </div>
               <div>
                 <label for="bewArm">Arm (in)</label>
-                <input type="number" id="bewArm" step="0.1" value="44.7" disabled />
+                <input type="number" id="bewArm" step="0.01" value="41.07" disabled />
               </div>
               <div>
                 <label for="bewMom">Moment / 1000</label>
-                <input type="number" id="bewMom" step="0.001" value="68.221" disabled />
+                <input type="number" id="bewMom" step="0.001" value="63.740" disabled />
               </div>
             </div>
           </div>
@@ -811,42 +798,42 @@
             <div class="control-row">
               <div>
                 <div class="control-label">Usable Fuel (Arm 48 in · 6 lbs/Gal)</div>
-                <div class="control-hint">0 to 40 Gal max (<span id="lblFuelLbs">228.0 lbs</span>)</div>
+                <div class="control-hint">0 to 38 Gal max (<span id="lblFuelLbs">228.0 lbs</span>)</div>
               </div>
               <div class="num-wrap">
-                <input class="num-input" type="number" id="fuelGal" min="0" max="40" step="0.5" value="38" />
+                <input class="num-input" type="number" id="fuelGal" min="0" max="38" step="0.5" value="38" />
                 <span class="unit-tag">Gal</span>
               </div>
             </div>
-            <input type="range" id="fuelGalRange" min="0" max="40" step="0.5" value="38" />
+            <input type="range" id="fuelGalRange" min="0" max="38" step="0.5" value="38" />
           </div>
 
           <div class="control-group">
             <div class="control-row">
               <div>
                 <div class="control-label">Pilot &amp; Front Passenger (Arm 37 in)</div>
-                <div class="control-hint">Station 34 to 46 (<span id="lblFrontLbs">286.6 lbs</span>)</div>
+                <div class="control-hint">Station 34 to 46 (<span id="lblFrontLbs">187.4 lbs</span>)</div>
               </div>
               <div class="num-wrap">
-                <input class="num-input" type="number" id="frontKg" min="0" max="250" step="1" value="130" />
+                <input class="num-input" type="number" id="frontKg" min="0" max="250" step="1" value="85" />
                 <span class="unit-tag">kg</span>
               </div>
             </div>
-            <input type="range" id="frontKgRange" min="0" max="250" step="1" value="130" />
+            <input type="range" id="frontKgRange" min="0" max="250" step="1" value="85" />
           </div>
 
           <div class="control-group">
             <div class="control-row">
               <div>
                 <div class="control-label">Rear Passengers (Arm 73 in)</div>
-                <div class="control-hint">Rear seats (<span id="lblRearLbs">209.4 lbs</span>)</div>
+                <div class="control-hint">Rear seats (<span id="lblRearLbs">176.4 lbs</span>)</div>
               </div>
               <div class="num-wrap">
-                <input class="num-input" type="number" id="rearKg" min="0" max="250" step="1" value="95" />
+                <input class="num-input" type="number" id="rearKg" min="0" max="250" step="1" value="80" />
                 <span class="unit-tag">kg</span>
               </div>
             </div>
-            <input type="range" id="rearKgRange" min="0" max="250" step="1" value="95" />
+            <input type="range" id="rearKgRange" min="0" max="250" step="1" value="80" />
           </div>
 
           <div class="control-group">
@@ -1018,7 +1005,7 @@
         <section class="card">
           <div class="card-header">
             <h2>Aircraft Limits &amp; Quick Reference</h2>
-            <span class="badge">C-172 · EC-EKX</span>
+            <span class="badge">C-172M · EC-EKX</span>
           </div>
           <div class="ref-grid">
             <div class="ref-item">
@@ -1033,7 +1020,7 @@
             </div>
             <div class="ref-item">
               <div class="rl">Usable Fuel Capacity</div>
-              <div class="rv">40.0 Gal (151.4 L)</div>
+              <div class="rv">38.0 Gal (143.8 L)</div>
               <div class="rs">6.0 lbs/Gal · Arm 48 in</div>
             </div>
             <div class="ref-item">
@@ -1060,11 +1047,10 @@
         <section class="card">
           <div class="card-header">
             <h2>Center of Gravity Moment Envelope</h2>
-            <span class="badge">EC-EKX Envelope</span>
+            <span class="badge">Chart Data (XLSX)</span>
           </div>
           <div class="chart-wrap">
             <svg id="cgChart" class="chart-svg" viewBox="0 0 640 430" aria-label="Weight and Balance Moment Envelope Chart"></svg>
-            <div id="chartTooltip" class="tooltip"></div>
           </div>
           <div class="chart-legend">
             <span class="legend-item"><span class="swatch" style="background:rgba(2,132,199,0.22);border:1.5px solid #0284c7;"></span>Normal Category</span>
@@ -1117,11 +1103,11 @@
               <div class="control-row">
                 <span class="control-label">Minutes</span>
                 <div class="num-wrap">
-                  <input class="num-input" type="number" id="fltMins" min="0" max="59" step="5" value="0" style="width:68px;" />
+                  <input class="num-input" type="number" id="fltMins" min="0" max="59" step="5" value="15" style="width:68px;" />
                   <span class="unit-tag">min</span>
                 </div>
               </div>
-              <input type="range" id="fltMinsRange" min="0" max="55" step="5" value="0" />
+              <input type="range" id="fltMinsRange" min="0" max="55" step="5" value="15" />
             </div>
           </div>
 
@@ -1149,18 +1135,18 @@
           <div class="mini-stats">
             <div class="mini-box">
               <div class="ml">Decimal Time</div>
-              <div class="mv" id="stDecTime">1.00 h</div>
-              <div class="ms" id="stHmTime">1h 00min</div>
+              <div class="mv" id="stDecTime">1.25 h</div>
+              <div class="ms" id="stHmTime">1h 15min</div>
             </div>
             <div class="mini-box">
               <div class="ml">Trip Fuel</div>
-              <div class="mv" id="stBurnGal">8.0 Gal</div>
-              <div class="ms" id="stBurnLbs">48.0 lbs</div>
+              <div class="mv" id="stBurnGal">10.0 Gal</div>
+              <div class="ms" id="stBurnLbs">60.0 lbs</div>
             </div>
             <div class="mini-box ok" id="boxRemFuel">
               <div class="ml">Remaining at LDG</div>
-              <div class="mv" id="stRemGal">30.0 Gal</div>
-              <div class="ms" id="stRemLbs">180.0 lbs</div>
+              <div class="mv" id="stRemGal">28.0 Gal</div>
+              <div class="ms" id="stRemLbs">168.0 lbs</div>
             </div>
           </div>
         </section>
@@ -1189,7 +1175,9 @@
     (function () {
       const KG_TO_LBS = 2.20462;
       const FUEL_LBS_PER_GAL = 6;
-      const MAX_FUEL_GAL = 40;
+      const MAX_FUEL_GAL = 38;
+      const OIL_WT_LBS = 15;
+      const OIL_MOM_1000 = -0.20;
       const MTOW_LBS = 2300;
       const CG_MIN = 38.47;
       const CG_MAX = 47.30;
@@ -1318,9 +1306,9 @@
           <text x="${sx(96)}" y="${sy(2160)}" font-size="12" font-weight="800" fill="#0369a1" text-anchor="middle">NORMAL</text>
           <text x="${sx(64)}" y="${sy(1710)}" font-size="11" font-weight="800" fill="#b45309" text-anchor="middle">UTILITY</text>
           <line x1="${sx(toPoint.mom)}" y1="${sy(toPoint.wt)}" x2="${sx(ldgPoint.mom)}" y2="${sy(ldgPoint.wt)}" stroke="#0f2942" stroke-width="2.2" stroke-dasharray="4,3"/>
-          <circle id="ptLdg" cx="${sx(ldgPoint.mom)}" cy="${sy(ldgPoint.wt)}" r="6.5" fill="${ldgOk ? "#059669" : "#dc2626"}" stroke="#fff" stroke-width="2"/>
+          <circle cx="${sx(ldgPoint.mom)}" cy="${sy(ldgPoint.wt)}" r="6.5" fill="${ldgOk ? "#059669" : "#dc2626"}" stroke="#fff" stroke-width="2"/>
           <text x="${sx(ldgPoint.mom) + 10}" y="${sy(ldgPoint.wt) + 14}" font-size="11" font-weight="800" fill="${ldgOk ? "#065f46" : "#991b1b"}">LDG</text>
-          <circle id="ptTo" cx="${sx(toPoint.mom)}" cy="${sy(toPoint.wt)}" r="7" fill="${toOk ? "#0f2942" : "#dc2626"}" stroke="#fff" stroke-width="2"/>
+          <circle cx="${sx(toPoint.mom)}" cy="${sy(toPoint.wt)}" r="7" fill="${toOk ? "#0f2942" : "#dc2626"}" stroke="#fff" stroke-width="2"/>
           <text x="${sx(toPoint.mom) + 10}" y="${sy(toPoint.wt) - 8}" font-size="11" font-weight="800" fill="${toOk ? "#0f2942" : "#991b1b"}">T/O</text>
           <text x="${pad.l + pw / 2}" y="${H - 10}" text-anchor="middle" font-size="12" font-weight="700" fill="#0f2942">Loaded Aircraft Moment / 1000 (lb-in)</text>
           <text x="16" y="${pad.t + ph / 2}" text-anchor="middle" font-size="12" font-weight="700" fill="#0f2942" transform="rotate(-90 16 ${pad.t + ph / 2})">Loaded Aircraft Weight (lbs)</text>
@@ -1355,8 +1343,8 @@
         $("lblBag1Lbs").textContent = `${bag1Wt.toFixed(1)} lbs`;
         $("lblBag2Lbs").textContent = `${bag2Wt.toFixed(1)} lbs`;
 
-        const toWt = bewWt + fuelWt + frontWt + rearWt + bag1Wt + bag2Wt;
-        const toMom = bewMom + fuelMom + frontMom + rearMom + bag1Mom + bag2Mom;
+        const toWt = bewWt + OIL_WT_LBS + fuelWt + frontWt + rearWt + bag1Wt + bag2Wt;
+        const toMom = bewMom + OIL_MOM_1000 + fuelMom + frontMom + rearMom + bag1Mom + bag2Mom;
         const toCg = toWt > 0 ? (toMom * 1000) / toWt : 0;
 
         const decTime = (parseFloat($("fltHours").value) || 0) + (parseFloat($("fltMins").value) || 0) / 60;
@@ -1447,11 +1435,12 @@
         if (!toInNormal && !toInUtil) alerts.push({ t: "err", m: `Takeoff point is outside the CG envelope.` });
         if (!ldgInNormal && !ldgInUtil) alerts.push({ t: "err", m: `Landing point is outside the CG envelope.` });
         if (marginGal < 0) alerts.push({ t: "warn", m: `Fuel is ${Math.abs(marginGal).toFixed(1)} Gal SHORT of required fuel.` });
-        if (alerts.length === 0) alerts.push({ t: "ok", m: "All checks OK. Verify EC-EKX BEW against official weighing sheet before flight." });
+        if (alerts.length === 0) alerts.push({ t: "ok", m: "All weight, CG, oil, baggage, and fuel reserve checks are OK (1974 C-172M EC-EKX)." });
         $("alertsBox").innerHTML = alerts.map(a => `<div class="alert-box alert-${a.t}">${a.m}</div>`).join("");
 
         const rows = [
           ["Basic Empty Weight (BEW)", "Aircraft", bewWt, bewArm, bewMom, bewWt > 0 ? bewMom * 1000 / bewWt : 0, ""],
+          ["Oil (8 Qts)", "8 Qts", OIL_WT_LBS, null, OIL_MOM_1000, null, ""],
           ["Usable Fuel", `${fuelGal.toFixed(1)} Gal`, fuelWt, ARMS.fuel, fuelMom, ARMS.fuel, ""],
           ["Pilot &amp; Front Passenger", `${frontKg.toFixed(1)} kg`, frontWt, ARMS.front, frontMom, ARMS.front, ""],
           ["Rear Passengers", `${rearKg.toFixed(1)} kg`, rearWt, ARMS.rear, rearMom, ARMS.rear, ""],
@@ -1492,12 +1481,12 @@
 
       $("btnReset").addEventListener("click", () => {
         $("fuelGal").value = 38; $("fuelGalRange").value = 38;
-        $("frontKg").value = 130; $("frontKgRange").value = 130;
-        $("rearKg").value = 95; $("rearKgRange").value = 95;
+        $("frontKg").value = 85; $("frontKgRange").value = 85;
+        $("rearKg").value = 80; $("rearKgRange").value = 80;
         $("bag1Kg").value = 0; $("bag1KgRange").value = 0;
         $("bag2Kg").value = 0; $("bag2KgRange").value = 0;
         $("fltHours").value = 1; $("fltHoursRange").value = 1;
-        $("fltMins").value = 0; $("fltMinsRange").value = 0;
+        $("fltMins").value = 15; $("fltMinsRange").value = 15;
         $("gph").value = 8.0; $("gphRange").value = 8.0;
         $("cruiseIas").value = 100; $("cruiseIasRange").value = 100;
         $("altNm").value = 25; $("altNmRange").value = 25;
